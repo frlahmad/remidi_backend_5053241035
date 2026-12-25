@@ -1,1 +1,22 @@
-# remidi_backend_5053241035
+# API Booking Lapangan
+
+## Menjalankan
+    docker compose up -d
+    go get github.com/jackc/pgx/v5
+    go mod tidy
+    go run .
+
+## Melihat isi database
+    docker compose exec db psql -U app -d booking -c "SELECT * FROM bookings;"
+
+## Mengulang dari database kosong
+    docker compose down -v
+
+## Uji dengan curl (bash)
+    curl -i localhost:8080/courts
+
+    # 201, jika dikirim ulang menjadi 409
+    curl -i -X POST localhost:8080/bookings -d '{"court_id":1,"customer_name":"Budi","booking_date":"2027-01-10","start_hour":19}'
+
+    # 404
+    curl -i localhost:8080/bookings/999
