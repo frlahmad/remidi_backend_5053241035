@@ -13,7 +13,7 @@
     docker compose down -v
 
 ## Uji dengan curl (bash)
-    curl -i localhost:8080/courts
+    curl.exe -i localhost:8080/courts
 
     # 201, jika dikirim ulang menjadi 409
     Set-Content body.json '{"court_id":1,"customer_name":"Budi","booking_date":"2027-01-10","start_hour":19}'
@@ -21,4 +21,4 @@
     curl.exe -i -X POST localhost:8080/bookings -d "@body.json"
     
     # 404
-    curl -i localhost:8080/bookings/999
+    curl.exe -i localhost:8080/bookings/999
